@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a3d2a">
+    <title>Kalkulator Black Canyon</title>
+
+    <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22Kalkulator%20Persentase%20Black%20Canyon%22,%22short_name%22:%22BC%20Calc%22,%22start_url%22:%22index.html%22,%22display%22:%22standalone%22,%22background_color%22:%22#0a3d2a%22,%22theme_color%22:%22#0a3d2a%22,%22icons%22:[{%22src%22:%22https://cdn-icons-png.flaticon.com/512/8146/8146003.png%22,%22sizes%22:%22512x512%22,%22type%22:%22image/png%22}]}">
+
+    <style>
+        :root {
+            --primary-color: #0a3d2a; /* Hijau gelap khas hutan/canyon */
+            --accent-color: #27ae60;
+            --bg-color: #f4f7f6;
+        }
+
+        body { font-family: 'Segoe UI', Roboto, sans-serif; background-color: var(--bg-color); display: flex; justify-content: center; padding: 20px; margin: 0; }
+        
+        .card { 
+            background: white; padding: 25px; border-radius: 25px; 
+            box-shadow: 0 15px 35px rgba(10, 61, 42, 0.15); 
+            width: 100%; max-width: 400px; border-top: 8px solid var(--primary-color);
+        }
+
+        .header { text-align: center; margin-bottom: 25px; }
+        .header h2 { color: var(--primary-color); margin: 0; font-size: 20px; text-transform: uppercase; letter-spacing: 1px; }
+        .header p { color: #7f8c8d; font-size: 12px; margin-top: 5px; }
+        
+        .input-section { margin-bottom: 25px; }
+        label { display: block; margin-bottom: 10px; font-weight: bold; color: #34495e; font-size: 14px; }
+        
+        .input-wrapper { position: relative; }
+        .input-wrapper span { position: absolute; left: 15px; top: 12px; font-size: 20px; font-weight: bold; color: #95a5a6; }
+        
+        input { 
+            width: 100%; padding: 15px 15px 15px 50px; border: 2px solid #ecf0f1; border-radius: 15px; 
+            font-size: 24px; font-weight: bold; text-align: right; box-sizing: border-box; 
+            color: var(--primary-color); outline: none; transition: 0.3s; background: #fafafa;
+        }
+        input:focus { border-color: var(--accent-color); background: #fff; }
+
+        .results { background: #fdfdfd; border-radius: 20px; padding: 10px; border: 1px solid #f0f0f0; }
+        .item { display: flex; justify-content: space-between; align-items: center; padding: 15px 10px; border-bottom: 1px solid #f1f1f1; }
+        .item:last-child { border-bottom: none; }
+        
+        .item-label { display: flex; flex-direction: column; }
+        .name { font-weight: 600; color: #2c3e50; font-size: 15px; }
+        .pct { font-size: 11px; color: var(--accent-color); font-weight: bold; }
+        
+        .item-value { font-weight: 800; color: var(--primary-color); font-size: 17px; }
+
+        /* Area Download */
+        .footer-action { margin-top: 25px; text-align: center; }
+        .btn-install { 
+            background: var(--primary-color); color: white; border: none; padding: 15px; 
+            border-radius: 15px; font-weight: bold; cursor: pointer; width: 100%;
+            display: none; align-items: center; justify-content: center; gap: 10px;
+            box-shadow: 0 4px 12px rgba(10, 61, 42, 0.3);
+        }
+        .btn-install:active { transform: scale(0.98); }
+        .hint { font-size: 11px; color: #bdc3c7; margin-top: 15px; line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="header">
+        <h2>Black Canyon</h2>
+        <p>Kalkulator Persentase Pendapatan</p>
+    </div>
+    
+    <div class="input-section">
+        <label>Total Pendapatan Tunai</label>
+        <div class="input-wrapper">
+            <span>Rp</span>
+            <input type="text" id="incomeInput" placeholder="0" oninput="calc(this)" inputmode="numeric">
+        </div>
+    </div>
+
+    <div class="results">
+        <div class="item">
+            <div class="item-label"><span class="name">Pengelola</span><span class="pct">Porsi 60%</span></div>
+            <div class="item-value" id="out1">0</div>
+        </div>
+        <div class="item">
+            <div class="item-label"><span class="name">Pemilik Lahan</span><span class="pct">Porsi 25%</span></div>
+            <div class="item-value" id="out2">0</div>
+        </div>
+        <div class="item">
+            <div class="item-label"><span class="name">Pengembangan</span><span class="pct">Porsi 10%</span></div>
+            <div class="item-value" id="out3">0</div>
+        </div>
+        <div class="item">
+            <div class="item-label"><span class="name">Desa & Sosial</span><span class="pct">Porsi 5%</span></div>
+            <div class="item-value" id="out4">0</div>
+        </div>
+    </div>
+
+    <div class="footer-action">
+        <button id="btnDL" class="btn-install">
+            <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+            Download Aplikasi BC
+        </button>
+        <p id="hintText" class="hint">Klik titik tiga (⋮) di Chrome > "Tambahkan ke layar utama" untuk simpan aplikasi ini.</p>
+    </div>
+</div>
+
+<script>
+    // Format Angka & Perhitungan
+    function calc(el) {
+        let val = el.value.replace(/\./g, "");
+        if (val !== "") el.value = val.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        
+        let n = parseFloat(val) || 0;
+        const fix = (v) => Math.round(v).toLocaleString('id-ID');
+
+        document.getElementById('out1').innerText = fix(n * 0.60);
+        document.getElementById('out2').innerText = fix(n * 0.25);
+        document.getElementById('out3').innerText = fix(n * 0.10);
+        document.getElementById('out4').innerText = fix(n * 0.05);
+    }
+
+    // Fitur Instalasi PWA
+    let swPrompt;
+    const btn = document.getElementById('btnDL');
+    const hint = document.getElementById('hintText');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        swPrompt = e;
+        btn.style.display = 'flex';
+        hint.style.display = 'none';
+    });
+
+    btn.addEventListener('click', async () => {
+        if (swPrompt) {
+            swPrompt.prompt();
+            const { outcome } = await swPrompt.userChoice;
+            if (outcome === 'accepted') btn.style.display = 'none';
+            swPrompt = null;
+        }
+    });
+
+    // Register Service Worker sederhana (Syarat Instalasi)
+    if ('serviceWorker' in navigator) {
+        const sw = `self.addEventListener('fetch', (e) => { e.respondWith(fetch(e.request)); });`;
+        const blob = new Blob([sw], { type: 'text/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(blob));
+    }
+</script>
+
+</body>
+</html>
